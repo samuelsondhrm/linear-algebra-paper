@@ -1,5 +1,10 @@
 # 📊 SSA Denoising Pipeline
-Implementation of **Singular Spectrum Analysis (SSA)** with integrated mean-centering for denoising financial time series. Paper for IF2123 Linear Algebra and Geometry - ITB (2025).
+
+Implementation of **Singular Spectrum Analysis (SSA)** with integrated mean-centering for denoising financial time series.
+
+<p align="center"><img src="docs/architecture.svg" alt="SSA pipeline: IHSG 2024 prices, mean removal, Hankel matrix, SVD, rank selection, diagonal averaging and the denoised series" width="860"></p>
+
+Paper for IF2123 Linear Algebra and Geometry - ITB (2025).
 
 ## 📌 Overview
 

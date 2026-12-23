@@ -1,0 +1,49 @@
+# Render: d2 --pad 16 architecture.d2 architecture.svg
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme: 0
+    pad: 40
+    center: true
+  }
+}
+style.fill: "#FFFFFF"
+classes: {
+  card: {
+    style: { fill: "#FFFFFF"; stroke: "#CBD5E1"; stroke-width: 1; border-radius: 12; font-color: "#0F172A"; font-size: 18; bold: false }
+  }
+  main: {
+    style: { fill: "#EFF6FF"; stroke: "#2563EB"; stroke-width: 2; border-radius: 12; font-color: "#1E3A8A"; font-size: 18; bold: true }
+  }
+  data: {
+    style: { fill: "#F8FAFC"; stroke: "#94A3B8"; stroke-width: 1; stroke-dash: 4; border-radius: 12; font-color: "#334155"; font-size: 17; bold: false }
+  }
+  result: {
+    style: { fill: "#ECFDF5"; stroke: "#059669"; stroke-width: 2; border-radius: 12; font-color: "#065F46"; font-size: 18; bold: true }
+  }
+  group: {
+    style: { fill: "#FAFBFC"; stroke: "#E2E8F0"; stroke-width: 1; border-radius: 18; font-color: "#64748B"; font-size: 18; bold: false }
+  }
+  flow: {
+    style: { stroke: "#64748B"; stroke-width: 2; border-radius: 10; font-color: "#475569"; font-size: 15; italic: false }
+  }
+}
+
+grid-rows: 2
+grid-gap: 64
+classes: { step: { width: 210; height: 92 } }
+raw: "IHSG 2024 prices\n237 trading days" { class: [data; step] }
+center: "1. Subtract\nthe mean" { class: [card; step] }
+hankel: "2. Hankel matrix\n118 x 120" { class: [card; step] }
+svd: "3. SVD\nX = U Σ Vᵀ" { class: [main; step] }
+out: "Denoised series\n12.3x smoother" { class: [result; step] }
+add: "6. Add the\nmean back" { class: [card; step] }
+diag: "5. Average the\nanti-diagonals" { class: [card; step] }
+rank: "4. Keep 5 of 118 ranks\n(at least 90% energy)" { class: [main; step] }
+raw -> center { class: flow }
+center -> hankel { class: flow }
+hankel -> svd { class: flow }
+svd -> rank { class: flow }
+rank -> diag { class: flow }
+diag -> add { class: flow }
+add -> out { class: flow }
